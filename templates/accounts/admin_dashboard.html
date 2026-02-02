@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Admin Dashboard</h2>
+    <div>
+      <a class="btn btn-primary" href="{% url 'admin_create_user' %}">Create User</a>
+      <a class="btn btn-outline-secondary" href="/admin/">Django Admin</a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="card shadow-sm"><div class="card-body">
+        <div class="text-muted">Students</div>
+        <div class="fs-3">{{ total_students }}</div>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm"><div class="card-body">
+        <div class="text-muted">Teachers</div>
+        <div class="fs-3">{{ total_teachers }}</div>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm"><div class="card-body">
+        <div class="text-muted">Courses</div>
+        <div class="fs-3">{{ total_courses }}</div>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm"><div class="card-body">
+        <div class="text-muted">Sessions</div>
+        <div class="fs-3">{{ total_sessions }}</div>
+      </div></div>
+    </div>
+  </div>
+
+  <hr class="my-4"/>
+
+  <h5>Attendance distribution</h5>
+  <ul>
+    {% for row in attendance_counts %}
+      <li><strong>{{ row.status }}</strong>: {{ row.c }}</li>
+    {% empty %}
+      <li>No attendance data yet.</li>
+    {% endfor %}
+  </ul>
+
+  <p class="text-muted mt-3">
+    Tip: Manage classes, courses, and enrollments from <a href="/admin/">Django Admin</a>.
+  </p>
+</div>
+{% endblock %}

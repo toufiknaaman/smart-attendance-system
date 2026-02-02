@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Scan QR Code{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 text-center">
+    <h2 class="mb-4">Scan Class QR Code</h2>
+
+    <div class="card shadow">
+      <div class="card-body">
+        <div id="reader" style="width: 100%;"></div>
+        <div id="result" class="mt-3 text-success fw-semibold"></div>
+        <p class="mt-3 text-muted">Please allow camera access when prompted.</p>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+      <a class="btn btn-outline-primary" href="{% url 'student_history' %}">My attendance history</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+<script>
+  function onScanSuccess(decodedText, decodedResult) {
+    document.getElementById('result').innerText = "Scanned! Redirecting...";
+    window.location.href = decodedText;
+  }
+
+  function onScanFailure(error) {
+    // ignore and keep scanning
+  }
+
+  let html5QrcodeScanner = new Html5QrcodeScanner(
+    "reader",
+    { fps: 10, qrbox: { width: 250, height: 250 } },
+    false
+  );
+  html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+</script>
+{% endblock %}
